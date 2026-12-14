@@ -181,7 +181,6 @@ class InterologDiscoveryWebPage:
             self.protein_ontology = create_individuals_from_homology_table(
                 homology_second2first_path, self.protein_ontology
             )
-        st.success("Ontology built successfully.")
         return self.protein_ontology
 
     def run_reasoner(self) -> Ontology:
@@ -241,34 +240,34 @@ class InterologDiscoveryWebPage:
         if button1.button("Retrieve Network"):
             try:
                 self.save_results(task_name="retrieve_network")
+                st.success("Network retrieved successfully.")
             except Exception as e:
                 traceback.print_exc()
                 st.error(f"Retrieve network failed: {type(e).__name__}")
-            st.success("Network retrieved successfully.")
 
         if button2.button("Build Ontology"):
             try:
                 self.save_results(task_name="build_ontology")
+                st.success("Ontology built successfully.")
             except Exception as e:
                 traceback.print_exc()
                 st.error(f"Build ontology failed: {type(e).__name__}")
-            st.success("Ontology built successfully.")
 
         if button3.button("Run Reasoner"):
             try:
                 self.save_results(task_name="run_reasoner")
+                st.success("Reasoner run successfully.")
             except Exception as e:
                 traceback.print_exc()
                 st.error(f"Run reasoner failed: {type(e).__name__}")
-            st.success("Reasoner run successfully.")
 
         if button4.button("Clear All"):
             try:
                 self.clear_all()
+                st.success("All data cleared successfully.")
             except Exception as e:
                 traceback.print_exc()
                 st.error(f"Clear all failed: {type(e).__name__}")
-            st.success("All data cleared successfully.")
 
     def get_results(self) -> Any:
         """Run the SPARQL query to get the results of the reasoning process."""
