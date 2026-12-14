@@ -273,8 +273,13 @@ class InterologDiscoveryWebPage:
         """Run the SPARQL query to get the results of the reasoning process."""
         with open("./networks/inconsistency_query.rq", "r") as query_file:
             inconsistency_query = query_file.read()
-        rows = default_world.sparql(inconsistency_query)
-        return rows
+        all_rows = default_world.sparql(inconsistency_query)
+        return [
+            result_row
+            for result_row in all_rows
+            if result_row[0].hostedBy == self.first_organism
+            and result_row[4].hostedBy == self.second_organism
+        ]
 
     @staticmethod
     def entity_label(entity: Any) -> str:
