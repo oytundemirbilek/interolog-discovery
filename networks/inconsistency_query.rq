@@ -21,5 +21,6 @@ WHERE {
     ?original_characteristics :ConfidenceScore ?original_score .
     ?original_characteristics :InteractionType ?original_interaction_type .
     FILTER(?original_score >= 0.9)
-    FILTER(?homolog_interaction_type = ?original_interaction_type)
+    FILTER((?homolog_interaction_type = ?original_interaction_type)
+           || (STRENDS(?homolog_interaction_type, "reg") && STRENDS(?original_interaction_type, "reg")))
 }
