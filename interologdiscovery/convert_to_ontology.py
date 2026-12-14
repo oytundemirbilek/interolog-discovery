@@ -3,7 +3,7 @@
 import csv
 import warnings
 
-from owlready2 import AllDifferent, Ontology, sync_reasoner_pellet  # type: ignore[import-untyped]
+from owlready2 import Ontology, sync_reasoner_pellet  # type: ignore[import-untyped]
 
 from interologdiscovery.ontology import (
     Homology,
