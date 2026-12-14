@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 from owlready2 import (  # type: ignore[import-untyped]
+    AllDifferent,
     Ontology,
     default_world,
     destroy_entity,
@@ -181,6 +182,8 @@ class InterologDiscoveryWebPage:
             self.protein_ontology = create_individuals_from_homology_table(
                 homology_second2first_path, self.protein_ontology
             )
+        with self.protein_ontology:
+            AllDifferent(list(Protein.instances()) + list(Organism.instances()))
         return self.protein_ontology
 
     def run_reasoner(self) -> Ontology:

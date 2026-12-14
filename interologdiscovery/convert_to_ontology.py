@@ -79,7 +79,6 @@ def create_individuals_from_interaction_table(
                 characteristics.append(func)
 
             interaction.hasCharacteristics = characteristics
-        AllDifferent(list(protein_ontology.individuals()))
 
         return protein_ontology
 
@@ -131,8 +130,6 @@ def create_individuals_from_homology_table(
                     f"Warning: Homology {homology_name} already exists in ontology. Skipping."
                 )
                 continue
-
-        AllDifferent(list(protein_ontology.individuals()))
 
         return protein_ontology
 
